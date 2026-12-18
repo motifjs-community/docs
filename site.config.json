@@ -18,8 +18,8 @@
     "skills": "https://github.com/motifjsdev/skills"
   },
   "installCommands": [
-    "npm install @motifx/core@next",
-    "npm install -D @motifx/compiler@next"
+    "npm install @motifx/core",
+    "npm install -D @motifx/compiler"
   ],
   "codeOptions": [
     {

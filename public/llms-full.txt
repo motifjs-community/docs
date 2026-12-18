@@ -3261,6 +3261,10 @@ leave (also an `x-display` / `x-wait` condition turning back before the leave en
 element in place and plays the enter from the start. The cut `hide()` promise resolves at once and the component
 stays visible. A fragment root's children follow the same rule.
 
+While the document is hidden (a background tab, `document.visibilityState === 'hidden'`) no transition plays,
+since the browser draws no frames there: one that starts ends at once, and a running one ends when the tab is
+hidden. A navigation in a background tab therefore disposes the leaving page right away.
+
 ### CSS class transitions
 
 ```tsx
@@ -4243,6 +4247,7 @@ to `errorHandler.addListener` (original error in `cause`); "dev warning" prints 
 | `MJX129` | reported | an `onfulfilled`/`onrejected` callback given to `using` threw or returned a rejected promise; original error in `cause` |
 | `MJX130` | reported | a child sliced by `x-chunk` threw while being built on its turn; the other children of the slice still build; a `.map` row that threw keeps its trace and is created again on the list's next update; original error in `cause` |
 | `MJX131` | dev warning | a disposed component was given to a `Frame` and was not placed; usually an instance kept in a variable or in `this.childs` used in a ternary, `&&` or `switch` branch, which the branch disposed at its first close; keep it with `x-display`/`x-wait` or create it inside the branch; once per instance |
+| `MJX132` | dev warning | a class component defines a lifecycle hook in lower case (`onbuilt()`, `onmounted = () => …`); hooks are called by their camelCase names only, so it never runs; rename it to the hook the warning names; once per class |
 | `MJX121` | dev warning | compiled code's compiler contract differs from the `@motifx/core` runtime |
 | `MJX122` | reported | a component hook, `ref` callback or `x:` lifecycle listener threw (`The component onBuilt hook threw.`) |
 | `MJX123` | reported | an event handler or application event listener threw (`The 'click' event handler threw.`) |
@@ -4691,8 +4696,8 @@ The bug below is invented. It only shows the level of detail an issue needs.
 **Title:** [core] `x-display` stops reacting after the component is detached and added back
 
 ### Versions
-- @motifx/core: 1.2.0
-- @motifx/compiler: 1.2.0
+- @motifx/core: 2.0.0
+- @motifx/compiler: 2.0.0
 - Bundler: Vite 6.3.5
 - TypeScript: 5.6.3
 - Runtime: Chrome 141
