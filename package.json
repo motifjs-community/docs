@@ -17,10 +17,10 @@
     "export": "npm run build && npm run docs:sync && dotnet run --project server/MotifJs.Docs --no-launch-profile -- export"
   },
   "dependencies": {
-    "@motifx/core": "^1.2.0-rc.25"
+    "@motifx/core": "^2.0.0"
   },
   "devDependencies": {
-    "@motifx/compiler": "^1.2.0-rc.25",
+    "@motifx/compiler": "^2.0.0",
     "typescript": "^7.0.2",
     "vite": "^8.4.4"
   }
